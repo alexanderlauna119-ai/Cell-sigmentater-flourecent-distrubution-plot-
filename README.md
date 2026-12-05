@@ -16,17 +16,17 @@ Requirements
 - Optional but strongly recommended: an NVIDIA GPU with an up-to-date driver. Segmentation is much faster on the GPU.
 - About 5 GB of free disk space (PyTorch with CUDA is large)
 
-1. Download the app
+1) Download the app
 Option A: 
 On the repository page, click Code → Download ZIP.
-Unzip it to a normal folder, for example C:\Tools\SingleCellAnalysis. Avoid OneDrive-synced folders, because the environment folder is large.
+Unzip it to a normal folder, for example C:\Tools\SingleCellAnalysis. 
 
 Option B: with Git
 git clone https://github.com/<your-username>/SingleCellAnalysis.git
 cd SingleCellAnalysis
 
-2. Install (once per computer)
-Double-click install_SingleCellAnalysis.bat.
+2) Install (once per computer)
+option a) Double-click install_SingleCellAnalysis.bat.
     It will:
         find Python 3.10–3.12
         create a private environment in czi_env
@@ -35,13 +35,12 @@ Double-click install_SingleCellAnalysis.bat.
         check that everything loads and print whether the GPU is used
         create run_SingleCellAnalysis.bat
         The packages live only inside czi_env, so they don't touch any other Python projects on the PC.
+    Run the installer again if you:
+-     move or rename the app folder
+-     uninstall or upgrade your Python version
+-     want fresh package versions (delete czi_env first)
 
-Run the installer again if you:
-- move or rename the app folder
-- uninstall or upgrade your Python version
-- want fresh package versions (delete czi_env first)
-
-Manual install (alternative)
+option b) Manual install (alternative)
 - Open CMD in the app folder and paste the following:
 py -3.12 -m venv czi_env
 czi_env\Scripts\python.exe -m pip install --upgrade pip setuptools wheel
@@ -50,7 +49,9 @@ czi_env\Scripts\python.exe -m pip install cellpose PyQt6 aicspylibczi numpy pand
 czi_env\Scripts\python.exe -c "import torch; print('GPU:', torch.cuda.is_available())"
 Install PyTorch before Cellpose, otherwise Cellpose pulls in the CPU-only build. No NVIDIA GPU? Leave out --index-url ... on the PyTorch line.
 
-3. Prepare your images
+3) run the script in a CUDA envirev=ment with pytorch
+   
+4) Prepare your images
 Make one parent folder per experiment. Each subfolder is one condition. Folders ending in (#1), (#2), (#3) are biological replicates, and the app pools them into one condition.
 
 Experiment_2026-12-05\
@@ -68,7 +69,7 @@ Keep image folders separate from the app folder.
 You can rename .czi files freely. A renamed image just gets segmented again.
 Folder names matter: keep the replicate format consistent (Name (#1)).
 
-4. Run an analysis
+5) Run an analysis
 Double-click run_SingleCellAnalysis.bat.
 Click Choose parent folder… and select your experiment folder.
 Check the condition list. Reorder with ↑ / ↓, set colours with Colour…, and keep Pool replicates (#1, #2, …) ticked to merge replicates.
