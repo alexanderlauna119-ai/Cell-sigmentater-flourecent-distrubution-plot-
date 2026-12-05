@@ -3,7 +3,7 @@ The code was developed using Python 3.12.
 <img width="1279" height="764" alt="image" src="https://github.com/user-attachments/assets/1c0f0c54-71eb-468c-ac28-3288ea67a08a" />
 
 
-#**Requirements**
+# **Requirements**
 - Windows 10 or 11
 - (installer): Python 3.10, 3.11 or 3.12 from https://www.python.org/downloads/(opens in a new tab). Tick "Add python.exe to PATH" during setup.
 - (conda): Miniconda(opens in a new tab) or Anaconda
