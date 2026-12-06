@@ -95,6 +95,10 @@ QWidget {{ color: {INK}; font-size: 10pt; }}
 QToolTip {{ background: {INK}; color: white; border: none; padding: 6px; border-radius: 4px; }}
 QFrame#card {{ background: white; border: 1px solid {LINE}; border-radius: 8px; }}
 QFrame#sidebar {{ background: white; border-right: 1px solid {LINE}; }}
+QFrame#brand {{ background: white; border-bottom: 1px solid {LINE}; }}
+QLabel#brandbadge {{ background: {ACCENT}; color: white; border-radius: 6px;
+    font-weight: 600; font-size: 10pt; }}
+QLabel#brandname {{ color: {INK}; font-size: 11pt; font-weight: 600; }}
 QFrame#runblock {{ background: #fafbfc; border-top: 1px solid {LINE}; }}
 QLabel#section {{ color: {MUTED}; font-size: 8pt; font-weight: 600; letter-spacing: 1px; }}
 QLabel#stepnum {{ background: #eef0f3; color: {MUTED}; border-radius: 10px; font-size: 8pt;
@@ -205,6 +209,32 @@ MPL_STYLE = {
     "legend.frameon": False, "figure.facecolor": "white", "axes.facecolor": "white",
     "axes.formatter.use_mathtext": True, "axes.formatter.limits": (-3, 4),
 }
+
+
+def make_app_icon():
+    """Teal rounded square with white 'LA', same as the sidebar badge."""
+    from PyQt6.QtGui import QPainter
+    from PyQt6.QtCore import QRectF
+    icon = QIcon()
+    for size in (16, 24, 32, 48, 64, 128, 256):
+        pm = QPixmap(size, size)
+        pm.fill(Qt.GlobalColor.transparent)
+        p = QPainter(pm)
+        p.setRenderHint(QPainter.RenderHint.Antialiasing)
+        p.setRenderHint(QPainter.RenderHint.TextAntialiasing)
+        p.setPen(Qt.PenStyle.NoPen)
+        p.setBrush(QColor(ACCENT))
+        r = size * 0.18
+        p.drawRoundedRect(QRectF(0, 0, size, size), r, r)
+        f = QFont("Segoe UI")
+        f.setBold(True)
+        f.setPixelSize(max(7, int(size * 0.46)))
+        p.setFont(f)
+        p.setPen(QColor("white"))
+        p.drawText(QRectF(0, 0, size, size), Qt.AlignmentFlag.AlignCenter, "LA")
+        p.end()
+        icon.addPixmap(pm)
+    return icon
 
 
 def card(*, margins=14, spacing=10):
@@ -1664,7 +1694,7 @@ def safe_sheet(name, used):
 class MainWindow(QMainWindow):
     def __init__(self):
         super().__init__()
-        self.setWindowTitle("CZI Group Intensity Analyzer")
+        self.setWindowTitle("LAnalysis")
         self.parent_dir = None
         self.groups = {}
         self.colors = {}
@@ -1819,6 +1849,13 @@ class MainWindow(QMainWindow):
         rl.addWidget(self.progress); rl.addWidget(self.run_status); rl.addWidget(self.log_box)
         sidebar = QFrame(); sidebar.setObjectName("sidebar")
         sbl = QVBoxLayout(sidebar); sbl.setContentsMargins(0, 0, 0, 0); sbl.setSpacing(0)
+        brand = QFrame(); brand.setObjectName("brand")
+        bh = QHBoxLayout(brand); bh.setContentsMargins(16, 12, 16, 12); bh.setSpacing(10)
+        badge = QLabel("LA"); badge.setObjectName("brandbadge")
+        badge.setFixedSize(32, 32); badge.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        name = QLabel("LAnalysis"); name.setObjectName("brandname")
+        bh.addWidget(badge); bh.addWidget(name); bh.addStretch()
+        sbl.addWidget(brand)
         sbl.addWidget(scroll, 1); sbl.addWidget(runblock)
         sidebar.setMinimumWidth(370); sidebar.setMaximumWidth(480)
         steps.setMinimumWidth(0)
@@ -2662,7 +2699,17 @@ class MainWindow(QMainWindow):
 
 
 if __name__ == "__main__":
+    # Give Windows its own taskbar identity, otherwise it shows python's icon
+    import sys
+    if sys.platform == "win32":
+        try:
+            import ctypes
+            ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("LAnalysis.App")
+        except Exception:
+            pass
+
     app = QApplication([])
+    app.setWindowIcon(make_app_icon())
     app.setStyle("Fusion")
     app.setFont(QFont("Segoe UI", 10))
 
