@@ -56,7 +56,7 @@ python SingleCellAnalysis.py
 Make one parent folder per experiment. Each subfolder is one condition. Folders ending in (#1), (#2), (#3) are biological replicates, and the app pools them into one condition.
 
 Experiment_2026-12-05\
-├── AS+ (#1)\        image1.czi, image2.czi, ...
+├── AS+ (#1)       
 ├── AS+ (#2)\
 ├── AS+ (#3)\
 ├── Caffeine (#1)\
